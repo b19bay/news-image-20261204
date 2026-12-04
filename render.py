@@ -322,6 +322,50 @@ def ic_shopping(d, x, y):
     d.line([(x + 15, y + 25), (x + 25, y + 25)], fill=CREAM, width=2)
 
 
+def ic_soccer(d, x, y):
+    icon_bg(d, x, y)
+    # football: white ball, dark pentagon, seam patches
+    d.ellipse([x + 6, y + 6, x + 34, y + 34], fill=CREAM, outline=NAVY,
+              width=1)
+    d.polygon([(x + 20, y + 14), (x + 26, y + 18), (x + 24, y + 25),
+               (x + 16, y + 25), (x + 14, y + 18)], fill=INK)
+    for px, py in ((20, 8), (12, 14), (28, 14), (12, 28), (28, 28)):
+        d.polygon([(x + px, y + py - 3), (x + px + 3, y + py),
+                   (x + px, y + py + 3), (x + px - 3, y + py)], fill=INK)
+    d.line([(x + 20, y + 14), (x + 20, y + 8)], fill=INK, width=1)
+    d.line([(x + 14, y + 18), (x + 12, y + 14)], fill=INK, width=1)
+    d.line([(x + 26, y + 18), (x + 28, y + 14)], fill=INK, width=1)
+
+
+def ic_gavel(d, x, y):
+    icon_bg(d, x, y)
+    # judge's gavel: head, handle, sound block
+    d.polygon([(x + 8, y + 8), (x + 24, y + 8), (x + 26, y + 14),
+               (x + 10, y + 14)], fill=NAVY)
+    d.polygon([(x + 10, y + 16), (x + 26, y + 16), (x + 24, y + 22),
+               (x + 8, y + 22)], fill=NAVY_SOFT)
+    d.line([(x + 18, y + 22), (x + 30, y + 34)], fill=(120, 72, 32),
+           width=3)
+    d.rectangle([x + 8, y + 32, x + 24, y + 36], fill=GOLD)
+
+
+def ic_scales(d, x, y):
+    icon_bg(d, x, y)
+    # scales of justice: post, beam, two pans
+    d.line([(x + 20, y + 6), (x + 20, y + 32)], fill=NAVY, width=2)
+    d.line([(x + 8, y + 10), (x + 32, y + 10)], fill=NAVY, width=2)
+    d.ellipse([x + 18, y + 4, x + 22, y + 8], fill=GOLD)
+    d.line([(x + 8, y + 10), (x + 5, y + 20)], fill=NAVY, width=1)
+    d.line([(x + 8, y + 10), (x + 11, y + 20)], fill=NAVY, width=1)
+    d.polygon([(x + 3, y + 20), (x + 13, y + 20), (x + 8, y + 26)],
+              fill=GOLD)
+    d.line([(x + 32, y + 10), (x + 29, y + 20)], fill=NAVY, width=1)
+    d.line([(x + 32, y + 10), (x + 35, y + 20)], fill=NAVY, width=1)
+    d.polygon([(x + 27, y + 20), (x + 37, y + 20), (x + 32, y + 26)],
+              fill=GOLD)
+    d.rectangle([x + 14, y + 32, x + 26, y + 35], fill=NAVY)
+
+
 def ic_art(d, x, y):
     icon_bg(d, x, y)
     # painter's palette with a brush
@@ -428,11 +472,11 @@ PINS = [
     (2, "Kyiv", 30, 50, -8, -6),
     (3, "Geneva", 6, 46, 0, 0),
     (4, "Dandong", 124, 40, 0, 0),
-    (5, "Corum", 35, 40, 8, 6),
+    (5, "Munich", 12, 48, 0, 0),
     (6, "Abu Dhabi", 54, 24, 0, 0),
     (7, "Washington", -77, 39, 0, 0),
     (8, "Arlington", -97, 33, 0, 0),
-    (9, "Zamfara", 6, 12, 0, 0),
+    (9, "Manila", 121, 15, 0, 0),
     (10, "New Delhi", 77, 28, -2, 12),
 ]
 
@@ -487,29 +531,29 @@ HERO = {
 # region, headline, body, badge, source, icon
 PICTURED = [
     ("KYIV", "A day of mourning in the capital",
-     "The capital mourns the victims of the 2-3 Dec strikes; 33 killed in three days.",
+     "The capital mourns its dead: 13 in Kyiv, 33 across Ukraine in three days.",
      "OFFICIAL", "Kyiv City  ·  AP", ic_kyiv),
-    ("GENEVA", "Game 9: Sindarov leads Gukesh 5-3",
+    ("SWITZERLAND", "Game 9: Sindarov leads Gukesh 5-3",
      "The challenger has White in Geneva; first to 7.5 points takes the crown.",
      "OFFICIAL", "FIDE  ·  ChessBase", ic_chess),
     ("CHINA", "Kim crosses home at dawn",
      "First state visit to China in 44 years ends; ties at a 'new higher stage'.",
      "CONFIRMED", "KCNA  ·  Reuters", ic_kim),
     ("USA", "Big 12 title game kicks off tonight",
-     "The conference championship in Arlington; kickoff 6 p.m. CT.",
+     "Utah vs Texas Tech in the final Big 12 title game; kickoff 7 p.m. CT.",
      "OFFICIAL", "Big 12  ·  Fox Sports", ic_football),
-    ("TURKEY", "Aftershocks rattle Çorum after M5.5",
-     "126 tremors in 24 hours; a M1.4 shock struck at 00:03 local time.",
-     "OFFICIAL", "AFAD", ic_corum),
+    ("GERMANY", "Bayern host Paderborn in Bundesliga Friday night",
+     "The champions sit second on 23 points; Paderborn are 11th on 13.",
+     "OFFICIAL", "Bundesliga  ·  Kicker", ic_soccer),
     ("UAE", "Abu Dhabi GP practice roars off",
      "FP1 at 13:30, FP2 at 17:00 GST; Antonelli already champion.",
      "OFFICIAL", "F1", ic_f1),
     ("USA", "Jobs report lands today",
      "November payrolls due 08:30 ET; consensus +90,000, jobless rate 4.1%.",
      "OFFICIAL", "BLS  ·  FactSet", ic_jobs),
-    ("BELGIUM", "NATO ministers meet in Brussels",
-     "Day two of the foreign ministers' meeting; Ukraine on the agenda.",
-     "OFFICIAL", "NATO", ic_nato),
+    ("PHILIPPINES", "Sara Duterte takes the stand in Manila",
+     "The vice president testifies in her impeachment trial, 10 a.m. to 3 p.m.",
+     "CONFIRMED", "Reuters  ·  AP", ic_gavel),
     ("USA", "Fort Hood gunman's last appeal",
      "Nidal Hasan asks the Supreme Court to halt Saturday's execution.",
      "CONFIRMED", "AP", ic_hasan),
@@ -519,9 +563,9 @@ PICTURED = [
     ("INDIA", "India-Bangladesh border talks end",
      "Three-day boundary conference closes in New Delhi; 4,096-km border.",
      "CONFIRMED", "TBS  ·  IANS", ic_jbc),
-    ("NIGERIA", "Air strikes hit bandit camps in Zamfara",
-     "The air force struck bandit camps in the north-west overnight.",
-     "REPORTED", "Punch", ic_jet),
+    ("NETHERLANDS", "ICC hears its second Duterte witness",
+     "A former UN rapporteur testifies in The Hague from 10 a.m.",
+     "CONFIRMED", "ICC  ·  Reuters", ic_scales),
     ("UAE", "Dubai Shopping Festival opens",
      "The 32nd edition runs 45 days; Rashed Al Majed opens the show.",
      "OFFICIAL", "DFRE  ·  Visit Dubai", ic_shopping),
@@ -537,14 +581,14 @@ ALSO = [
     "'The 14th' streams on Netflix — Netflix",
     "Global Tech Summit closes in Delhi — ORF",
     "Clockenflap opens in Hong Kong — Clockenflap",
-    "Singapore Comic Con opens — SGCC",
+    "Liberia chairs the UN DRC sanctions committee — UN",
     "KIIS Jingle Ball rocks Inglewood — iHeart",
     "French industrial output out today — INSEE",
     "UK construction PMI out today — S&P Global",
     "Eurozone retail sales out today — Eurostat",
     "Bundesbank chief Nagel speaks — Bundesbank",
     "F2 practice, qualifying in Abu Dhabi — F2",
-    "TCG Con Arabia opens in Riyadh — TCG",
+    "TCG Con Arabia opens in Riyadh, Saudi Arabia — TCG",
     "Ohio state canvass deadline today — Ohio SoS",
     "WWE SmackDown live in Grand Rapids — WWE",
     "Unhinged 004 boxing in Malta — Kick",
@@ -553,14 +597,14 @@ ALSO = [
     "IMD warns of heavy rain in Tamil Nadu, Kerala — IMD",
     "Delhi wakes to another foggy morning — India Today",
     "Flipkart chief's last day; Bhagat to take over — Walmart",
-    "BJP to name UP, Bihar state chiefs today — India Today",
-    "JD(U) felicitates Nitish Kumar today — India Today",
-    "Modi holds key meetings at BJP HQ — India Today",
+    "O Saathi Re premieres on Netflix — Netflix",
+    "The Bend in the River premieres on Netflix — Netflix",
+    "One Night Only premieres on Peacock — Peacock",
 ]
 
 TIMELINE = [
-    ("00:03 TRT", "Çorum aftershock, M1.4"),
-    ("00:40 UTC", "Zamfara air strikes"),
+    ("10:00 CET", "ICC's second Duterte witness"),
+    ("10:00 PHT", "Sara Duterte takes the stand"),
     ("DAWN KST", "Kim crosses home"),
     ("08:30 ET", "US jobs report"),
     ("14:00 GMT", "Chess Game 9, Geneva"),
@@ -573,12 +617,13 @@ DATE_CHECK = [
     "Nepal toll (3 Dec)  ·  Tree lit (3 Dec)  ·  Louis pardon (2 Dec)  ·  "
     "Narang (3 Dec)  ·  Eisenkot deals (1-2 Dec)  ·  Haiti base (3 Dec)",
     "Sri Lanka arrests (3 Dec)  ·  Drones left Creech (3 Dec)  ·  Quad "
-    "(1 Dec)  ·  CAT key (3 Dec)  ·  Ohio recount (3 Dec)  ·  Rehm (30 Nov)",
+    "(1 Dec)  ·  CAT key (3 Dec)  ·  NATO ministers (2 Dec)  ·  "
+    "Zamfara strikes (1 Dec)  ·  Çorum quake (3 Dec)",
 ]
 
-MAP_KEY = ("1 Phoenix  ·  2 Kyiv  ·  3 Geneva  ·  4 Dandong  ·  5 Çorum  ·  "
+MAP_KEY = ("1 Phoenix  ·  2 Kyiv  ·  3 Geneva  ·  4 Dandong  ·  5 Munich  ·  "
            "6 Abu Dhabi  ·  7 Washington  ·  8 Arlington  ·  "
-           "9 Zamfara  ·  10 New Delhi")
+           "9 Manila  ·  10 New Delhi")
 
 LEGEND = ("OFFICIAL = an authority's own word   ·   CONFIRMED = two or more "
           "outlets   ·   REPORTED = one outlet   ·   CLAIM = one side's word")
@@ -592,7 +637,7 @@ CW = RX - MX     # 968 content width
 
 def draw_masthead(d):
     d.text((MX, 10), "THE DECEMBER DISPATCH", font=SERIF_B(30), fill=NAVY)
-    counts = "40 STORIES  ·  15 PICTURED  ·  21 COUNTRIES"
+    counts = "40 STORIES  ·  15 PICTURED  ·  20 COUNTRIES"
     cf = SANS_B(12)
     d.text((RX - d.textlength(counts, font=cf), 20), counts, font=cf,
            fill=RED)
