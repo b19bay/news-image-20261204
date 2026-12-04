@@ -197,15 +197,18 @@ def ic_kim(d, x, y):
     d.line([(x + 2, y + 36), (x + 38, y + 36)], fill=GREY_DARK, width=2)
 
 
-def ic_drones(d, x, y):
+def ic_jet(d, x, y):
     icon_bg(d, x, y)
-    cx, cy = x + 20, y + 21
-    for px, py in ((8, 8), (32, 8), (8, 32), (32, 32)):
-        d.line([(cx, cy), (x + px, y + py)], fill=NAVY, width=2)
-        d.ellipse([x + px - 5, y + py - 2, x + px + 5, y + py + 2],
-                  fill=GREY)
-    d.rectangle([cx - 6, cy - 4, cx + 6, cy + 4], fill=NAVY)
-    d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=RED)
+    # fighter jet seen from above: nose, delta wings, tail
+    d.polygon([(x + 20, y + 4), (x + 24, y + 16), (x + 20, y + 30),
+               (x + 16, y + 16)], fill=NAVY)
+    d.polygon([(x + 16, y + 16), (x + 4, y + 28), (x + 16, y + 24)],
+              fill=NAVY_SOFT)
+    d.polygon([(x + 24, y + 16), (x + 36, y + 28), (x + 24, y + 24)],
+              fill=NAVY_SOFT)
+    d.polygon([(x + 17, y + 30), (x + 20, y + 36), (x + 23, y + 30)],
+              fill=RED)
+    d.ellipse([x + 18, y + 10, x + 22, y + 14], fill=CREAM)
 
 
 def ic_corum(d, x, y):
@@ -220,15 +223,18 @@ def ic_corum(d, x, y):
     d.line([(x + 33, y + 5), (x + 30, y + 10)], fill=NAVY, width=1)
 
 
-def ic_fishermen(d, x, y):
+def ic_f1(d, x, y):
     icon_bg(d, x, y)
-    d.line([(x + 20, y + 6), (x + 20, y + 24)], fill=NAVY, width=2)
-    d.polygon([(x + 21, y + 7), (x + 21, y + 22), (x + 32, y + 22)],
-              fill=RED)
-    d.polygon([(x + 5, y + 24), (x + 35, y + 24), (x + 31, y + 31),
-               (x + 9, y + 31)], fill=NAVY)
-    d.arc([x + 4, y + 32, x + 18, y + 38], 0, 180, fill=TEAL, width=2)
-    d.arc([x + 20, y + 32, x + 36, y + 38], 0, 180, fill=TEAL, width=2)
+    # open-wheel race car, side profile
+    d.rectangle([x + 28, y + 12, x + 36, y + 15], fill=NAVY)
+    d.rectangle([x + 30, y + 15, x + 32, y + 20], fill=NAVY)
+    d.polygon([(x + 8, y + 22), (x + 12, y + 16), (x + 22, y + 16),
+               (x + 30, y + 20), (x + 34, y + 22)], fill=RED)
+    d.rectangle([x + 4, y + 20, x + 36, y + 26], fill=NAVY)
+    d.ellipse([x + 8, y + 24, x + 16, y + 32], fill=INK)
+    d.ellipse([x + 24, y + 24, x + 32, y + 32], fill=INK)
+    d.ellipse([x + 11, y + 27, x + 13, y + 29], fill=GREY)
+    d.ellipse([x + 27, y + 27, x + 29, y + 29], fill=GREY)
 
 
 def ic_jobs(d, x, y):
@@ -242,20 +248,13 @@ def ic_jobs(d, x, y):
               fill=RED)
 
 
-def ic_tree(d, x, y):
+def ic_football(d, x, y):
     icon_bg(d, x, y)
-    d.polygon([(x + 20, y + 12), (x + 12, y + 22), (x + 28, y + 22)],
-              fill=GREEN)
-    d.polygon([(x + 20, y + 18), (x + 10, y + 29), (x + 30, y + 29)],
-              fill=GREEN)
-    d.polygon([(x + 20, y + 24), (x + 8, y + 35), (x + 32, y + 35)],
-              fill=GREEN)
-    d.rectangle([x + 18, y + 35, x + 22, y + 38], fill=(120, 72, 32))
-    d.polygon([(x + 20, y + 4), (x + 22, y + 8), (x + 20, y + 12),
-               (x + 18, y + 8)], fill=GOLD)
-    d.ellipse([x + 14, y + 24, x + 17, y + 27], fill=RED)
-    d.ellipse([x + 24, y + 19, x + 27, y + 22], fill=GOLD)
-    d.ellipse([x + 18, y + 30, x + 21, y + 33], fill=CREAM)
+    # american football with laces
+    d.ellipse([x + 5, y + 13, x + 35, y + 27], fill=(120, 72, 32))
+    d.line([(x + 17, y + 20), (x + 23, y + 20)], fill=CREAM, width=2)
+    for lx in (18, 20, 22):
+        d.line([(x + lx, y + 17), (x + lx, y + 23)], fill=CREAM, width=1)
 
 
 def ic_hasan(d, x, y):
@@ -285,53 +284,57 @@ def ic_eisenkot(d, x, y):
     d.line([(x + 33, y + 8), (x + 39, y + 8)], fill=(30, 90, 180), width=1)
 
 
-def ic_haiti(d, x, y):
+def ic_nato(d, x, y):
     icon_bg(d, x, y)
-    d.rectangle([x + 5, y + 14, x + 17, y + 34], fill=NAVY)
-    d.rectangle([x + 20, y + 20, x + 34, y + 34], fill=TEAL)
-    for wx, wy in ((8, 18), (12, 18), (8, 24), (12, 24), (23, 24),
-                   (28, 24), (23, 29), (28, 29)):
-        d.rectangle([x + wx, y + wy, x + wx + 2, y + wy + 2], fill=CREAM)
-    d.line([(x + 3, y + 36), (x + 37, y + 36)], fill=GREY_DARK, width=2)
-    d.line([(x + 8, y + 38), (x + 14, y + 38)], fill=GOLD, width=1)
-    d.line([(x + 20, y + 38), (x + 26, y + 38)], fill=GOLD, width=1)
+    # four-point compass star on a navy disc
+    d.ellipse([x + 6, y + 6, x + 34, y + 34], fill=NAVY)
+    d.polygon([(x + 20, y + 8), (x + 23, y + 17), (x + 20, y + 20),
+               (x + 17, y + 17)], fill=CREAM)
+    d.polygon([(x + 20, y + 32), (x + 23, y + 23), (x + 20, y + 20),
+               (x + 17, y + 23)], fill=CREAM)
+    d.polygon([(x + 8, y + 20), (x + 17, y + 17), (x + 20, y + 20),
+               (x + 17, y + 23)], fill=CREAM)
+    d.polygon([(x + 32, y + 20), (x + 23, y + 17), (x + 20, y + 20),
+               (x + 23, y + 23)], fill=CREAM)
 
 
-def ic_nepal(d, x, y):
+def ic_jbc(d, x, y):
     icon_bg(d, x, y)
-    d.polygon([(x + 4, y + 28), (x + 16, y + 8), (x + 28, y + 28)],
-              fill=(120, 118, 110))
-    d.polygon([(x + 16, y + 8), (x + 20, y + 15), (x + 12, y + 15)],
-              fill=CREAM)
-    d.polygon([(x + 18, y + 28), (x + 29, y + 14), (x + 38, y + 28)],
-              fill=NAVY)
-    d.polygon([(x + 29, y + 14), (x + 32, y + 19), (x + 26, y + 19)],
-              fill=CREAM)
-    d.arc([x + 3, y + 30, x + 19, y + 37], 0, 180, fill=TEAL, width=2)
-    d.arc([x + 20, y + 30, x + 37, y + 37], 0, 180, fill=TEAL, width=2)
+    # two flags planted on a dashed boundary line
+    for i in range(5):
+        d.line([(x + 4 + i * 7, y + 28), (x + 8 + i * 7, y + 28)],
+               fill=NAVY, width=2)
+    d.line([(x + 12, y + 8), (x + 12, y + 28)], fill=NAVY, width=2)
+    d.polygon([(x + 12, y + 8), (x + 22, y + 11), (x + 12, y + 14)],
+              fill=RED)
+    d.line([(x + 28, y + 8), (x + 28, y + 28)], fill=NAVY, width=2)
+    d.polygon([(x + 28, y + 8), (x + 38, y + 11), (x + 28, y + 14)],
+              fill=TEAL)
 
 
-def ic_narang(d, x, y):
+def ic_shopping(d, x, y):
     icon_bg(d, x, y)
-    d.ellipse([x + 6, y + 6, x + 34, y + 34], fill=CREAM, outline=RED,
-              width=2)
-    d.ellipse([x + 11, y + 11, x + 29, y + 29], fill=RED)
-    d.ellipse([x + 16, y + 16, x + 24, y + 24], fill=CREAM)
-    d.ellipse([x + 18, y + 18, x + 22, y + 22], fill=NAVY)
-    d.line([(x + 24, y + 24), (x + 36, y + 36)], fill=NAVY, width=2)
-    d.line([(x + 36, y + 36), (x + 31, y + 36)], fill=NAVY, width=2)
-    d.line([(x + 36, y + 36), (x + 36, y + 31)], fill=NAVY, width=2)
+    # shopping bag
+    d.arc([x + 13, y + 6, x + 27, y + 20], 180, 360, fill=NAVY, width=2)
+    d.polygon([(x + 10, y + 14), (x + 30, y + 14), (x + 33, y + 35),
+               (x + 7, y + 35)], fill=RED)
+    d.line([(x + 14, y + 20), (x + 26, y + 20)], fill=CREAM, width=2)
+    d.line([(x + 15, y + 25), (x + 25, y + 25)], fill=CREAM, width=2)
 
 
-def ic_louis(d, x, y):
+def ic_art(d, x, y):
     icon_bg(d, x, y)
-    d.ellipse([x + 5, y + 8, x + 19, y + 24], fill=RED)
-    d.ellipse([x + 21, y + 14, x + 35, y + 30], fill=RED)
-    d.rectangle([x + 8, y + 24, x + 16, y + 30], fill=CREAM,
-                outline=NAVY, width=1)
-    d.rectangle([x + 24, y + 30, x + 32, y + 36], fill=CREAM,
-                outline=NAVY, width=1)
-    d.line([(x + 5, y + 14), (x + 12, y + 12)], fill=RED_DARK, width=2)
+    # painter's palette with a brush
+    d.ellipse([x + 6, y + 8, x + 34, y + 32], fill=CREAM, outline=NAVY,
+              width=1)
+    d.ellipse([x + 11, y + 13, x + 15, y + 17], fill=RED)
+    d.ellipse([x + 20, y + 12, x + 24, y + 16], fill=GOLD)
+    d.ellipse([x + 25, y + 19, x + 29, y + 23], fill=TEAL)
+    d.ellipse([x + 12, y + 22, x + 16, y + 26], fill=NAVY)
+    d.line([(x + 28, y + 28), (x + 36, y + 36)], fill=(120, 72, 32),
+           width=2)
+    d.polygon([(x + 34, y + 34), (x + 38, y + 36), (x + 36, y + 38)],
+              fill=RED)
 
 # ---------------------------------------------------------------- hero chart
 
@@ -424,12 +427,12 @@ PINS = [
     (1, "Phoenix", -112, 33, 0, 0),
     (2, "Kyiv", 30, 50, -8, -6),
     (3, "Geneva", 6, 46, 0, 0),
-    (4, "Tianjin", 117, 39, 0, 0),
+    (4, "Dandong", 124, 40, 0, 0),
     (5, "Corum", 35, 40, 8, 6),
-    (6, "Sri Lanka", 81, 7, 10, 0),
+    (6, "Abu Dhabi", 54, 24, 0, 0),
     (7, "Washington", -77, 39, 0, 0),
-    (8, "Port-au-Prince", -72, 18, 0, 0),
-    (9, "Kathmandu", 85, 28, 0, -12),
+    (8, "Arlington", -97, 33, 0, 0),
+    (9, "Zamfara", 6, 12, 0, 0),
     (10, "New Delhi", 77, 28, -2, 12),
 ]
 
@@ -492,90 +495,90 @@ PICTURED = [
     ("CHINA", "Kim crosses home at dawn",
      "First state visit to China in 44 years ends; ties at a 'new higher stage'.",
      "CONFIRMED", "KCNA  ·  Reuters", ic_kim),
-    ("USA", "Air Force flies combat drones at scale",
-     "The first extensive exercise of armed unmanned jets begins.",
-     "OFFICIAL", "US Air Force  ·  AP", ic_drones),
+    ("USA", "Big 12 title game kicks off tonight",
+     "The conference championship in Arlington; kickoff 6 p.m. CT.",
+     "OFFICIAL", "Big 12  ·  Fox Sports", ic_football),
     ("TURKEY", "Aftershocks rattle Çorum after M5.5",
      "126 tremors in 24 hours; a M1.4 shock struck at 00:03 local time.",
      "OFFICIAL", "AFAD", ic_corum),
-    ("SRI LANKA", "Navy detains 17 Indian fishermen",
-     "Trawlers seized off the northern coast in the early hours.",
-     "CONFIRMED", "Sri Lanka Navy", ic_fishermen),
+    ("UAE", "Abu Dhabi GP practice roars off",
+     "FP1 at 13:30, FP2 at 17:00 GST; Antonelli already champion.",
+     "OFFICIAL", "F1", ic_f1),
     ("USA", "Jobs report lands today",
      "November payrolls due 08:30 ET; consensus +90,000, jobless rate 4.1%.",
      "OFFICIAL", "BLS  ·  FactSet", ic_jobs),
-    ("USA", "The National Christmas Tree lights up",
-     "Trump flips the switch at the White House Ellipse ceremony.",
-     "OFFICIAL", "White House  ·  AP", ic_tree),
+    ("BELGIUM", "NATO ministers meet in Brussels",
+     "Day two of the foreign ministers' meeting; Ukraine on the agenda.",
+     "OFFICIAL", "NATO", ic_nato),
     ("USA", "Fort Hood gunman's last appeal",
      "Nidal Hasan asks the Supreme Court to halt Saturday's execution.",
      "CONFIRMED", "AP", ic_hasan),
-    ("ISRAEL", "Eisenkot weighs joining anti-Netanyahu bloc",
-     "The former army chief talks to the opposition about a joint run.",
-     "REPORTED", "AP", ic_eisenkot),
-    ("HAITI", "Gangs hold most of Port-au-Prince",
-     "Armed groups control most of the capital as the state loses ground.",
-     "CONFIRMED", "AP", ic_haiti),
-    ("NEPAL", "Flood death toll reaches 5,366",
-     "The updated toll from the floods that swept the country.",
-     "CONFIRMED", "PTI", ic_nepal),
-    ("INDIA", "Gagan Narang to lead Indian Olympic body",
-     "The Olympic medallist is elected president of the IOA.",
-     "CONFIRMED", "ANI", ic_narang),
-    ("USA", "Trump pardons boxer Joe Louis",
-     "The late heavyweight champion, who died in 1981, is cleared.",
-     "OFFICIAL", "White House  ·  AP", ic_louis),
+    ("ISRAEL", "Eisenkot bloc meets, no deal yet",
+     "Leaders met Friday; no government announced, deadline is Sunday.",
+     "REPORTED", "ANI", ic_eisenkot),
+    ("INDIA", "India-Bangladesh border talks end",
+     "Three-day boundary conference closes in New Delhi; 4,096-km border.",
+     "CONFIRMED", "TBS  ·  IANS", ic_jbc),
+    ("NIGERIA", "Air strikes hit bandit camps in Zamfara",
+     "The air force struck bandit camps in the north-west overnight.",
+     "REPORTED", "Punch", ic_jet),
+    ("UAE", "Dubai Shopping Festival opens",
+     "The 32nd edition runs 45 days; Rashed Al Majed opens the show.",
+     "OFFICIAL", "DFRE  ·  Visit Dubai", ic_shopping),
+    ("USA", "Art Basel Miami Beach opens",
+     "The art world's biggest US fair opens its doors in Miami.",
+     "OFFICIAL", "Art Basel", ic_art),
 ]
 
 ALSO = [
-    "Quad condemns cross-border terrorism — PTI",
-    "CAT 2026 answer key released — IIM",
-    "NPR host Diane Rehm says she is dying — AP",
-    "Orange County votes on renaming airport — AP",
-    "EU regulator moves on Meta over scam ads — AP",
-    "Hershey buys protein-bar maker Built — AP",
-    "Ohio recounts ballots in Senate race — AP",
-    "Senate weighs blocking Saudi nuclear deal — AP",
-    "Flipkart chief's last day; Bhagat to take over — Reuters",
-    "Sensex slips 140 pts; rupee at 89.03 — India Today",
-    "Gold at Rs 1,33,100 per 10 g — India Today",
-    "BJP to name UP, Bihar state chiefs today — India Today",
-    "Lalu fumes over cross-voting in Bihar — India Today",
-    "Two held over 'gaddar' graffiti — India Today",
-    "Maharashtra cyber cell summons Ajaz Khan — India Today",
-    "Sabarimala to use facial recognition — India Today",
-    "Telangana clears Metro phase-II — India Today",
-    "Three killed in Afghanistan blast — India Today",
-    "US lifts tomato import taxes from Mexico — AP",
-    "Modi holds key meetings at BJP HQ — India Today",
-    "JD(U) felicitates Nitish Kumar today — India Today",
-    "India U-19s beat Bangladesh by 103 runs — India Today",
-    "RBI call due tomorrow; a hold expected — India Today",
-    "IMD warns of heavy rain in Tamil Nadu — India Today",
+    "Canada jobs report out 08:30 ET — StatsCan",
+    "Rocket joins the S&P 500 today — S&P DJI",
+    "VIVANT film opens across Japan — Toho",
+    "'The 14th' streams on Netflix — Netflix",
+    "Global Tech Summit closes in Delhi — ORF",
+    "Clockenflap opens in Hong Kong — Clockenflap",
+    "Singapore Comic Con opens — SGCC",
+    "KIIS Jingle Ball rocks Inglewood — iHeart",
+    "French industrial output out today — INSEE",
+    "UK construction PMI out today — S&P Global",
+    "Eurozone retail sales out today — Eurostat",
+    "Bundesbank chief Nagel speaks — Bundesbank",
+    "F2 practice, qualifying in Abu Dhabi — F2",
+    "TCG Con Arabia opens in Riyadh — TCG",
+    "Ohio state canvass deadline today — Ohio SoS",
+    "WWE SmackDown live in Grand Rapids — WWE",
+    "Unhinged 004 boxing in Malta — Kick",
+    "Vrushakarma opens in cinemas — Filmibeat",
+    "RBI announces its rate decision at 10 AM — RBI",
+    "IMD warns of heavy rain in Tamil Nadu, Kerala — IMD",
     "Delhi wakes to another foggy morning — India Today",
+    "Flipkart chief's last day; Bhagat to take over — Walmart",
+    "BJP to name UP, Bihar state chiefs today — India Today",
+    "JD(U) felicitates Nitish Kumar today — India Today",
+    "Modi holds key meetings at BJP HQ — India Today",
 ]
 
 TIMELINE = [
     ("00:03 TRT", "Çorum aftershock, M1.4"),
-    ("00:27 SLST", "Sri Lanka detains 17 fishermen"),
+    ("00:40 UTC", "Zamfara air strikes"),
     ("DAWN KST", "Kim crosses home"),
     ("08:30 ET", "US jobs report"),
     ("14:00 GMT", "Chess Game 9, Geneva"),
     ("MORNING MST", "TSMC groundbreaking"),
     ("ALL DAY", "Kyiv mourns"),
-    ("EVENING ET", "Christmas tree lights"),
+    ("EVENING ET", "Big 12 title game"),
 ]
 
 DATE_CHECK = [
-    "India's parliament bills (3 Dec)  ·  Apple App Store Awards (3 Dec)  ·  "
-    "Turkey's M5.5 quake (3 Dec)  ·  UAE leaves Quad (2 Dec)",
-    "Bitcoin -14% (3 Dec)  ·  UBS billionaires (3 Dec)  ·  Kim's China visit "
-    "(1-3 Dec)  ·  Chess Game 8 (3 Dec)  ·  El Niño update (3 Dec)",
+    "Nepal toll (3 Dec)  ·  Tree lit (3 Dec)  ·  Louis pardon (2 Dec)  ·  "
+    "Narang (3 Dec)  ·  Eisenkot deals (1-2 Dec)  ·  Haiti base (3 Dec)",
+    "Sri Lanka arrests (3 Dec)  ·  Drones left Creech (3 Dec)  ·  Quad "
+    "(1 Dec)  ·  CAT key (3 Dec)  ·  Ohio recount (3 Dec)  ·  Rehm (30 Nov)",
 ]
 
-MAP_KEY = ("1 Phoenix  ·  2 Kyiv  ·  3 Geneva  ·  4 Tianjin  ·  5 Çorum  ·  "
-           "6 Sri Lanka  ·  7 Washington  ·  8 Port-au-Prince  ·  "
-           "9 Kathmandu  ·  10 New Delhi")
+MAP_KEY = ("1 Phoenix  ·  2 Kyiv  ·  3 Geneva  ·  4 Dandong  ·  5 Çorum  ·  "
+           "6 Abu Dhabi  ·  7 Washington  ·  8 Arlington  ·  "
+           "9 Zamfara  ·  10 New Delhi")
 
 LEGEND = ("OFFICIAL = an authority's own word   ·   CONFIRMED = two or more "
           "outlets   ·   REPORTED = one outlet   ·   CLAIM = one side's word")
@@ -589,7 +592,7 @@ CW = RX - MX     # 968 content width
 
 def draw_masthead(d):
     d.text((MX, 10), "THE DECEMBER DISPATCH", font=SERIF_B(30), fill=NAVY)
-    counts = "40 STORIES  ·  15 PICTURED  ·  14 COUNTRIES"
+    counts = "40 STORIES  ·  15 PICTURED  ·  21 COUNTRIES"
     cf = SANS_B(12)
     d.text((RX - d.textlength(counts, font=cf), 20), counts, font=cf,
            fill=RED)

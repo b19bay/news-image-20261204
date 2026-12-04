@@ -9,10 +9,10 @@ The December Dispatch — Friday 4 December 2026 summed up in a single 1024×102
 ## What's inside
 
 - **Lead:** Trump breaks ground on the fifth TSMC phase in Phoenix, a $265bn Arizona pledge with 21,000 jobs promised.
-- **14 pictured stories:** Kyiv's day of mourning, chess Game 9 in Geneva, Kim Jong Un's dawn return home, the Air Force's first combat-drone exercise, Çorum's aftershocks, 17 fishermen detained off Sri Lanka, the November jobs report, the National Christmas Tree lighting, Nidal Hasan's last appeal, Eisenkot's coalition talks, Haiti's gangs, Nepal's flood toll at 5,366, Gagan Narang's election to lead the IOA, and the pardon of boxer Joe Louis.
+- **14 pictured stories:** Kyiv's day of mourning, chess Game 9 in Geneva, Kim Jong Un's dawn return home, the Big 12 title game, Çorum's aftershocks, Abu Dhabi Grand Prix practice, the November jobs report, NATO's foreign ministers in Brussels, Nidal Hasan's last appeal, Eisenkot's bloc meeting, the India-Bangladesh boundary talks, air strikes in Zamfara, the Dubai Shopping Festival opening, and Art Basel Miami Beach.
 - **The day in full:** 40 stories in all, every one of them an event that happened, or was first reported, on 4 December 2026.
-- **DATE CHECK:** the big stories that broke on other days — India's parliament bills, Apple's App Store Awards, Turkey's M5.5 quake and more — named with their true dates so they are never mistaken for today's news.
-- **Sources:** AP, Reuters, FIDE, BLS, KCNA, AFAD, PTI, ANI, the White House and India Today; every story's source and event date is recorded in `VERIFICATION.md` in the tools directory.
+- **DATE CHECK:** the stories that broke on other days — the Nepal flood toll, the Christmas tree lighting, the Joe Louis pardon and more — named with their true dates so they are never mistaken for today's news.
+- **Sources:** AP, Reuters, FIDE, BLS, KCNA, AFAD, ANI, NATO, F1, DFRE, Walmart, the White House and India Today; every story's source and event date is recorded in `VERIFICATION.md` in the tools directory.
 
 ## Run it
 
